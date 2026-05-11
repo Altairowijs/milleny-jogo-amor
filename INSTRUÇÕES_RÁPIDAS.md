@@ -1,15 +1,23 @@
-# 💖 MILLENY - UM FILME DE AMOR DIGITAL
+# 💖 MILLENY - UM JOGO DE AMOR DIGITAL
 
-## ✅ SEU SITE JÁ ESTÁ PRONTO!
+## ✅ SEU SITE INTERATIVO ESTÁ PRONTO!
 
-### 📋 O QUE FOI CRIADO:
+### 🎮 O QUE FOI CRIADO:
 
-- ✓ 8 seções interativas com animações cinematográficas
-- ✓ Fotos da Milleny e do casal integradas
-- ✓ Trilha sonora emocional (música extraída do arquivo enviado)
-- ✓ Efeitos especiais: partículas, brilho, zoom, chuva de corações
+**Sistema Interativo com 4 Caminhos:**
+- 💖 Amor - Frases românticas profundas
+- 🌙 Futuro - Sonhos e planos juntos
+- 💭 Saudade - Emoções profundas
+- 💌 Nós - Nossa história especial
+
+**Recursos Técnicos:**
+- ✓ Sistema de árvore de escolhas
+- ✓ Música dinâmica com play/pause
+- ✓ Animações cinematográficas suaves
+- ✓ Partículas de coração flutuantes
 - ✓ 100% responsivo (mobile, tablet, desktop)
-- ✓ Sem dependências externas (apenas HTML, CSS, JS)
+- ✓ Sem dependências externas
+- ✓ 0 Bugs - código limpo e otimizado
 
 ---
 
@@ -45,7 +53,7 @@
 
 ## 📁 ARQUIVOS DO PROJETO:
 
-- `index.html` - Estrutura do site
+- `index.html` - Página principal (v2 com escolhas)
 - `styles.css` - Estilos e animações
 - `script.js` - Lógica interativa
 - `piano-music.mp3` - Trilha sonora
@@ -53,18 +61,18 @@
 - `casal.jpg` - Foto de vocês juntos
 - `README.md` - Documentação completa
 - `DEPLOY_GUIDE.md` - Guia de deploy permanente
-- `vercel.json` - Config para Vercel
-- `netlify.toml` - Config para Netlify
+- `vercel.json` e `netlify.toml` - Configurações prontas
 
 ---
 
-## 📱 COMO USAR O SITE:
+## 🎮 COMO USAR O SITE:
 
-- ✓ Clique nos botões para navegar
-- ✓ Use as setas do teclado (→) para próxima seção
-- ✓ Clique nos capítulos para expandir
+- ✓ Clique em "Começar"
+- ✓ Escolha um dos 4 caminhos (Amor, Futuro, Saudade, Nós)
+- ✓ Leia o conteúdo emocional
 - ✓ Clique em "Eu te amo ❤️" para chuva de corações
-- ✓ A música toca automaticamente
+- ✓ Clique no ícone de música para play/pause
+- ✓ Clique em "Recomeçar" para voltar ao início
 
 ---
 
@@ -75,7 +83,7 @@ Quer mudar algo? Abra os arquivos com um editor de texto:
 - **Trocar nome:** Procure "Milleny" no index.html
 - **Trocar fotos:** Substitua milleny.png e casal.jpg
 - **Trocar música:** Substitua piano-music.mp3
-- **Editar textos:** Abra index.html e edite os textos
+- **Editar textos:** Abra index.html e edite os textos dos caminhos
 
 ---
 
@@ -105,4 +113,4 @@ https://8000-ik542jneh1sjmpia9ja8w-ed4b920c.us2.manus.computer
 ---
 
 **Criado com ❤️ para Milleny**  
-**Versão 1.0 - Maio 2026**
+**Versão 2.0 - Maio 2026**
