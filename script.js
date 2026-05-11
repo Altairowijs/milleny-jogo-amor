@@ -1,57 +1,113 @@
-// Configuração geral
-let currentSection = 0;
-const sections = [
-    'introSection',
-    'youSection',
-    'storySection',
-    'letterSection',
-    'memorySection',
-    'feelingsSection',
-    'impactSection',
-    'finalSection'
-];
+// Estado do site
+let currentScreen = 'intro';
+let currentPath = null;
+let isPlaying = false;
 
-// Inicializar ao carregar a página
+// Elementos
+const bgMusic = document.getElementById('bgMusic');
+const musicToggle = document.getElementById('musicToggle');
+const musicStatus = document.getElementById('musicStatus');
+
+// Inicializar
 document.addEventListener('DOMContentLoaded', function() {
     initializeParticles();
-    startTypingAnimation();
-    playBackgroundMusic();
-    showSection(0);
+    setupMusicControl();
+    showScreen('intro');
 });
 
-// Mostrar seção específica
-function showSection(index) {
-    // Esconder todas as seções
-    sections.forEach((sectionId, i) => {
-        const section = document.getElementById(sectionId);
-        if (i === index) {
-            section.style.display = 'flex';
-            section.style.opacity = '0';
-            setTimeout(() => {
-                section.style.transition = 'opacity 1.5s ease-in-out';
-                section.style.opacity = '1';
-            }, 10);
-        } else {
-            section.style.display = 'none';
-        }
+// NAVEGAÇÃO ENTRE TELAS
+function showScreen(screenName) {
+    // Esconder todas as telas
+    document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.remove('active');
     });
-    
-    currentSection = index;
+
+    // Mostrar tela desejada
+    const screen = document.getElementById(screenName + 'Screen');
+    if (screen) {
+        screen.classList.add('active');
+        currentScreen = screenName;
+    }
+
     window.scrollTo(0, 0);
 }
 
-// Navegar para próxima seção
-function nextSection() {
-    if (currentSection < sections.length - 1) {
-        showSection(currentSection + 1);
+function goToChoices() {
+    showScreen('choices');
+}
+
+function selectPath(path) {
+    currentPath = path;
+    showScreen(path);
+    updateMusicForPath(path);
+}
+
+function goToFinal() {
+    showScreen('final');
+}
+
+function restart() {
+    currentPath = null;
+    showScreen('intro');
+    stopMusic();
+}
+
+// CONTROLE DE MÚSICA
+function setupMusicControl() {
+    musicToggle.addEventListener('click', toggleMusic);
+}
+
+function toggleMusic() {
+    if (isPlaying) {
+        stopMusic();
+    } else {
+        playMusic();
     }
 }
 
-// PARTÍCULAS FLUTUANTES
+function playMusic() {
+    bgMusic.play().then(() => {
+        isPlaying = true;
+        updateMusicUI();
+    }).catch(err => {
+        console.log('Autoplay bloqueado:', err);
+        musicStatus.textContent = 'Clique para tocar';
+    });
+}
+
+function stopMusic() {
+    bgMusic.pause();
+    isPlaying = false;
+    updateMusicUI();
+}
+
+function updateMusicUI() {
+    if (isPlaying) {
+        musicToggle.style.background = 'rgba(255, 77, 109, 0.3)';
+        musicToggle.style.borderColor = 'var(--color-red)';
+        musicToggle.style.color = 'var(--color-red)';
+        musicStatus.textContent = '🎵 Tocando';
+    } else {
+        musicToggle.style.background = 'rgba(255, 182, 193, 0.2)';
+        musicToggle.style.borderColor = 'var(--color-pink)';
+        musicToggle.style.color = 'var(--color-pink)';
+        musicStatus.textContent = 'Pausado';
+    }
+}
+
+function updateMusicForPath(path) {
+    // Reiniciar música quando muda de caminho
+    if (isPlaying) {
+        bgMusic.currentTime = 0;
+        bgMusic.play();
+    }
+}
+
+// PARTÍCULAS
 function initializeParticles() {
     const container = document.getElementById('particlesContainer');
     const particleCount = window.innerWidth > 768 ? 20 : 10;
-    
+
     for (let i = 0; i < particleCount; i++) {
         const particle = document.createElement('div');
         particle.className = 'particle heart';
@@ -64,81 +120,11 @@ function initializeParticles() {
     }
 }
 
-// EFEITO DE DIGITAÇÃO
-function startTypingAnimation() {
-    const letterText = `Eu não sei exatamente quando você virou tão importante assim…
-
-Mas um dia eu percebi que pensar em você já era parte da minha rotina.
-
-E não era saudade comum… era vontade de você perto.
-
-Você se tornou meu refúgio, minha paz, meu motivo de sorrir.
-
-Cada mensagem sua ilumina meu dia.
-
-Cada momento com você é um presente que eu guardo no coração.
-
-Você não é apenas alguém na minha vida…
-
-Você é a razão pela qual minha vida faz sentido.`;
-
-    const typingElement = document.getElementById('typingText');
-    let index = 0;
-    let isTyping = false;
-
-    // Observar quando a seção de carta fica visível
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting && !isTyping) {
-                isTyping = true;
-                typeText();
-            }
-        });
-    });
-
-    const letterSection = document.getElementById('letterSection');
-    observer.observe(letterSection);
-
-    function typeText() {
-        if (index < letterText.length) {
-            typingElement.textContent += letterText.charAt(index);
-            index++;
-            setTimeout(typeText, 30);
-        }
-    }
-}
-
-// EXPANDIR CAPÍTULOS
-function expandChapter(element) {
-    const textElement = element.querySelector('.chapter-text');
-    
-    // Fechar outros capítulos
-    document.querySelectorAll('.chapter').forEach(chapter => {
-        if (chapter !== element) {
-            chapter.querySelector('.chapter-text').classList.add('hidden');
-        }
-    });
-    
-    // Alternar capítulo atual
-    textElement.classList.toggle('hidden');
-}
-
-// MÚSICA DE FUNDO
-function playBackgroundMusic() {
-    const audio = document.getElementById('bgMusic');
-    if (audio) {
-        audio.volume = 0.3;
-        audio.play().catch(err => {
-            console.log('Autoplay bloqueado pelo navegador. Usuário pode clicar para tocar.');
-        });
-    }
-}
-
-// CHUVA DE CORAÇÕES
-function triggerHeartRain() {
-    const duration = 3000; // 3 segundos
+// EFEITO FINAL - CHUVA DE CORAÇÕES
+function triggerFinal() {
+    const duration = 3000;
     const heartCount = 50;
-    
+
     for (let i = 0; i < heartCount; i++) {
         setTimeout(() => {
             const heart = document.createElement('div');
@@ -148,38 +134,29 @@ function triggerHeartRain() {
             heart.style.fontSize = (Math.random() * 2 + 1) + 'rem';
             heart.style.opacity = Math.random() * 0.7 + 0.3;
             document.body.appendChild(heart);
-            
+
             setTimeout(() => heart.remove(), 3000);
         }, i * 30);
     }
-    
-    // Efeito de brilho intenso
-    const finalSection = document.getElementById('finalSection');
-    finalSection.style.boxShadow = 'inset 0 0 100px rgba(255, 77, 109, 0.8)';
-    
+
+    // Efeito de brilho
+    const finalScreen = document.getElementById('finalScreen');
+    finalScreen.style.boxShadow = 'inset 0 0 100px rgba(255, 77, 109, 0.8)';
+
     setTimeout(() => {
-        finalSection.style.boxShadow = 'none';
+        finalScreen.style.boxShadow = 'none';
     }, duration);
 }
 
-// Animação de palavras de sentimentos
-document.addEventListener('DOMContentLoaded', function() {
-    const feelingWords = document.querySelectorAll('.feeling-word');
-    
-    feelingWords.forEach((word, index) => {
-        word.addEventListener('mouseenter', function() {
-            this.style.transform = 'scale(1.15) rotate(5deg)';
-        });
-        
-        word.addEventListener('mouseleave', function() {
-            this.style.transform = 'scale(1) rotate(0deg)';
-        });
-    });
+// NAVEGAÇÃO POR TECLADO
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        restart();
+    }
 });
 
-// Responsividade
+// RESPONSIVIDADE
 window.addEventListener('resize', function() {
-    // Reajustar partículas em redimensionamento
     if (window.innerWidth <= 768) {
         const particles = document.querySelectorAll('.particle');
         if (particles.length > 10) {
@@ -189,13 +166,3 @@ window.addEventListener('resize', function() {
         }
     }
 });
-
-// Suporte a navegação por teclado
-document.addEventListener('keydown', function(event) {
-    if (event.key === 'ArrowRight' || event.key === ' ') {
-        nextSection();
-    }
-});
-
-// Adicionar efeito de scroll suave
-document.documentElement.style.scrollBehavior = 'smooth';

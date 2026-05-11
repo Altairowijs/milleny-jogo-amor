@@ -3,148 +3,154 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Milleny - Um Filme de Amor Digital</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>Milleny - Um Jogo de Amor Digital</title>
+    <link rel="stylesheet" href="styles-v2.css">
 </head>
 <body>
     <!-- Partículas de fundo -->
     <div class="particles-container" id="particlesContainer"></div>
 
-    <!-- SEÇÃO 1: INTRO CINEMATOGRÁFICO -->
-    <section class="section intro-section" id="introSection">
+    <!-- Controle de Música -->
+    <div class="music-control">
+        <button id="musicToggle" class="music-btn" title="Play/Pause">
+            <span class="music-icon">🎵</span>
+        </button>
+        <div class="music-info">
+            <span id="musicStatus">Clique para tocar</span>
+        </div>
+    </div>
+
+    <!-- SEÇÃO 1: INTRO -->
+    <section class="screen intro-screen" id="introScreen">
         <div class="intro-content">
-            <div class="intro-text">
-                <p class="intro-line-1">Existem pessoas que mudam tudo…</p>
-                <p class="intro-line-2">Esse site é sobre uma delas.</p>
-                <p class="intro-line-3">Bem-vinda, <span class="highlight">Milleny</span> 💖</p>
-            </div>
-            <button class="btn-enter" onclick="nextSection()">Entrar nessa história</button>
+            <h1 class="intro-title">Esse não é só um site…</h1>
+            <p class="intro-subtitle">É uma experiência feita pra você 💖</p>
+            <button class="btn-primary" onclick="goToChoices()">Começar</button>
         </div>
-        <div class="intro-glow"></div>
+        <div class="glow-effect"></div>
     </section>
 
-    <!-- SEÇÃO 2: VOCÊ -->
-    <section class="section you-section" id="youSection">
-        <div class="you-content">
-            <div class="you-image-container">
-                <img src="milleny.png" alt="Milleny" class="you-image">
-                <div class="image-glow"></div>
-            </div>
-            <div class="you-text">
-                <p class="you-line">Você não é apenas uma pessoa…</p>
-                <p class="you-line">Você é um sentimento.</p>
-                <p class="you-line">Você é calma, luz e caos bonito ao mesmo tempo.</p>
-            </div>
-        </div>
-        <button class="btn-next" onclick="nextSection()">Continuar →</button>
-    </section>
-
-    <!-- SEÇÃO 3: NOSSA HISTÓRIA -->
-    <section class="section story-section" id="storySection">
-        <div class="story-content">
-            <h2 class="story-title">Nossa História</h2>
-            <div class="timeline">
-                <div class="chapter" onclick="expandChapter(this)">
-                    <div class="chapter-header">
-                        <span class="chapter-number">Capítulo 1</span>
-                        <span class="chapter-title">O começo que parecia comum… mas não era.</span>
-                    </div>
-                    <div class="chapter-text hidden">
-                        Tudo começou de um jeito simples, mas havia algo especial no ar. Um encontro que parecia comum, mas que mudaria tudo.
-                    </div>
-                </div>
-                <div class="chapter" onclick="expandChapter(this)">
-                    <div class="chapter-header">
-                        <span class="chapter-number">Capítulo 2</span>
-                        <span class="chapter-title">As conversas que eu nunca queria que acabassem.</span>
-                    </div>
-                    <div class="chapter-text hidden">
-                        Horas passavam e parecia que eram minutos. Cada palavra, cada risada, cada silêncio significativo. Você se tornou meu refúgio.
-                    </div>
-                </div>
-                <div class="chapter" onclick="expandChapter(this)">
-                    <div class="chapter-header">
-                        <span class="chapter-number">Capítulo 3</span>
-                        <span class="chapter-title">Os sorrisos que começaram a fazer falta.</span>
-                    </div>
-                    <div class="chapter-text hidden">
-                        Quando você não estava perto, sentia falta. Não era saudade comum. Era vontade de você perto, de ouvir sua voz, de ver aquele sorriso.
-                    </div>
-                </div>
+    <!-- SEÇÃO 2: ESCOLHAS PRINCIPAIS -->
+    <section class="screen choices-screen" id="choicesScreen">
+        <div class="choices-container">
+            <h2 class="choices-title">Escolha seu caminho…</h2>
+            <div class="choices-grid">
+                <button class="choice-btn amor-btn" onclick="selectPath('amor')">
+                    <span class="choice-emoji">💖</span>
+                    <span class="choice-text">Amor</span>
+                </button>
+                <button class="choice-btn futuro-btn" onclick="selectPath('futuro')">
+                    <span class="choice-emoji">🌙</span>
+                    <span class="choice-text">Futuro</span>
+                </button>
+                <button class="choice-btn saudade-btn" onclick="selectPath('saudade')">
+                    <span class="choice-emoji">💭</span>
+                    <span class="choice-text">Saudade</span>
+                </button>
+                <button class="choice-btn nos-btn" onclick="selectPath('nos')">
+                    <span class="choice-emoji">💌</span>
+                    <span class="choice-text">Nós</span>
+                </button>
             </div>
         </div>
-        <button class="btn-next" onclick="nextSection()">Continuar →</button>
     </section>
 
-    <!-- SEÇÃO 4: CARTA PRINCIPAL -->
-    <section class="section letter-section" id="letterSection">
-        <div class="letter-content">
-            <div class="letter-text">
-                <p class="typing-text" id="typingText"></p>
+    <!-- SEÇÃO 3: CAMINHO AMOR -->
+    <section class="screen path-screen amor-screen" id="amorScreen">
+        <div class="path-content">
+            <div class="path-header amor-header">
+                <span class="path-emoji">💖</span>
+                <h2>Amor</h2>
             </div>
-            <div class="letter-glow"></div>
-        </div>
-        <button class="btn-next" onclick="nextSection()">Continuar →</button>
-    </section>
-
-    <!-- SEÇÃO 5: MEMÓRIA ESPECIAL -->
-    <section class="section memory-section" id="memorySection">
-        <div class="memory-content">
-            <div class="memory-image-container">
-                <img src="casal.jpg" alt="Nossa memória" class="memory-image">
-                <div class="memory-glow"></div>
+            <div class="path-text">
+                <p class="text-line">"O amor não é algo que eu procuro…</p>
+                <p class="text-line">é algo que eu encontrei em você."</p>
+                <p class="text-line-delay">Você é a razão pela qual meu coração bate mais forte.</p>
+                <p class="text-line-delay">Cada momento com você é um presente que eu guardo.</p>
+                <p class="text-line-delay">Você não é só alguém na minha vida…</p>
+                <p class="text-line-delay">Você é a vida que eu sempre quis viver.</p>
             </div>
-            <p class="memory-text">Esse momento vale mais do que mil palavras.</p>
+            <button class="btn-next" onclick="goToFinal()">Continuar →</button>
+            <button class="btn-back" onclick="goToChoices()">← Voltar</button>
         </div>
-        <button class="btn-next" onclick="nextSection()">Continuar →</button>
     </section>
 
-    <!-- SEÇÃO 6: O QUE EU SINTO POR VOCÊ -->
-    <section class="section feelings-section" id="feelingsSection">
-        <div class="feelings-content">
-            <h2 class="feelings-title">O que eu sinto por você</h2>
-            <div class="feelings-words">
-                <span class="feeling-word" data-word="amor">amor</span>
-                <span class="feeling-word" data-word="paz">paz</span>
-                <span class="feeling-word" data-word="saudade boa">saudade boa</span>
-                <span class="feeling-word" data-word="cuidado">cuidado</span>
-                <span class="feeling-word" data-word="orgulho">orgulho</span>
-                <span class="feeling-word" data-word="destino">destino</span>
-                <span class="feeling-word" data-word="felicidade">felicidade</span>
+    <!-- SEÇÃO 4: CAMINHO FUTURO -->
+    <section class="screen path-screen futuro-screen" id="futuroScreen">
+        <div class="path-content">
+            <div class="path-header futuro-header">
+                <span class="path-emoji">🌙</span>
+                <h2>Futuro</h2>
             </div>
-        </div>
-        <button class="btn-next" onclick="nextSection()">Continuar →</button>
-    </section>
-
-    <!-- SEÇÃO 7: MOMENTO DE IMPACTO -->
-    <section class="section impact-section" id="impactSection">
-        <div class="impact-content">
-            <div class="impact-text">
-                <p>Se um dia você duvidar do quanto você é importante…</p>
-                <p>lembre-se disso: você mudou alguém de verdade.</p>
-                <p>E isso não acontece com qualquer pessoa.</p>
+            <div class="path-text">
+                <p class="text-line">"Eu imagino todos os meus futuros começando com você."</p>
+                <p class="text-line-delay">Cada sonho que tenho, você está lá.</p>
+                <p class="text-line-delay">Quero construir uma vida ao seu lado.</p>
+                <p class="text-line-delay">Quero acordar todos os dias vendo seu sorriso.</p>
+                <p class="text-line-delay">O futuro que eu quero é um onde você nunca sai.</p>
+                <p class="text-line-delay">Porque sem você, o futuro não faz sentido.</p>
             </div>
+            <button class="btn-next" onclick="goToFinal()">Continuar →</button>
+            <button class="btn-back" onclick="goToChoices()">← Voltar</button>
         </div>
-        <button class="btn-next" onclick="nextSection()">Continuar →</button>
     </section>
 
-    <!-- SEÇÃO 8: FINAL -->
-    <section class="section final-section" id="finalSection">
+    <!-- SEÇÃO 5: CAMINHO SAUDADE -->
+    <section class="screen path-screen saudade-screen" id="saudadeScreen">
+        <div class="path-content">
+            <div class="path-header saudade-header">
+                <span class="path-emoji">💭</span>
+                <h2>Saudade</h2>
+            </div>
+            <div class="path-text">
+                <p class="text-line">"A saudade de você aparece até quando você está perto."</p>
+                <p class="text-line-delay">É aquele vazio que só você consegue preencher.</p>
+                <p class="text-line-delay">Mesmo quando estamos juntos, sinto falta de você.</p>
+                <p class="text-line-delay">Falta de seus abraços, seu toque, sua presença.</p>
+                <p class="text-line-delay">A saudade é a prova de que você é importante demais.</p>
+                <p class="text-line-delay">E que sem você, nada é completo.</p>
+            </div>
+            <button class="btn-next" onclick="goToFinal()">Continuar →</button>
+            <button class="btn-back" onclick="goToChoices()">← Voltar</button>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 6: CAMINHO NÓS -->
+    <section class="screen path-screen nos-screen" id="nosScreen">
+        <div class="path-content">
+            <div class="path-header nos-header">
+                <span class="path-emoji">💌</span>
+                <h2>Nós</h2>
+            </div>
+            <div class="path-text">
+                <p class="text-line">"Nós somos minha parte favorita da vida."</p>
+                <p class="text-line-delay">Cada momento com você é um capítulo especial.</p>
+                <p class="text-line-delay">Nós temos uma história que vale mais que qualquer filme.</p>
+                <p class="text-line-delay">Nós somos a prova de que o amor existe.</p>
+                <p class="text-line-delay">Nós somos o melhor que já me aconteceu.</p>
+                <p class="text-line-delay">E eu quero que "nós" seja para sempre.</p>
+            </div>
+            <button class="btn-next" onclick="goToFinal()">Continuar →</button>
+            <button class="btn-back" onclick="goToChoices()">← Voltar</button>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 7: FINAL -->
+    <section class="screen final-screen" id="finalScreen">
         <div class="final-content">
-            <div class="final-text">
-                <p>Você não é só parte da minha história…</p>
-                <p>Você é a parte que eu nunca quero que acabe.</p>
-            </div>
-            <button class="btn-love" onclick="triggerHeartRain()">Eu te amo ❤️</button>
+            <h2 class="final-title">No final de tudo…</h2>
+            <p class="final-subtitle">é sempre você.</p>
+            <button class="btn-love" onclick="triggerFinal()">Eu te amo ❤️</button>
+            <button class="btn-restart" onclick="restart()">Recomeçar</button>
         </div>
         <div class="final-glow"></div>
     </section>
 
-    <!-- Áudio de fundo -->
+    <!-- Áudio -->
     <audio id="bgMusic" loop>
         <source src="piano-music.mp3" type="audio/mpeg">
     </audio>
 
-    <script src="script.js"></script>
+    <script src="script-v2.js"></script>
 </body>
 </html>

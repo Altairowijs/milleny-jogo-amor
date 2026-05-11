@@ -1,6 +1,6 @@
-# 🚀 Guia de Deploy Permanente - Milleny Love Cinema
+# 🚀 Guia de Deploy Permanente - Milleny Jogo de Amor
 
-Este guia explica como fazer deploy do seu site cinematográfico romântico para a internet de forma permanente.
+Este guia explica como fazer deploy do seu site interativo romântico para a internet de forma permanente.
 
 ## ⚡ Opção 1: Vercel (Recomendado - Mais Fácil)
 
@@ -58,14 +58,17 @@ Este guia explica como fazer deploy do seu site cinematográfico romântico para
 ### Passo 1: Criar repositório no GitHub
 1. Acesse [github.com](https://github.com)
 2. Clique em "New repository"
-3. Nome: `milleny-love-cinema`
+3. Nome: `milleny-jogo-amor`
 4. Clique em "Create repository"
 
 ### Passo 2: Fazer push do projeto
 ```bash
 cd /home/ubuntu/love-cinema-milleny
-git remote add origin https://github.com/seu-usuario/milleny-love-cinema.git
+git init
+git add .
+git commit -m "Initial commit: Milleny - Jogo de Amor Digital"
 git branch -M main
+git remote add origin https://github.com/seu-usuario/milleny-jogo-amor.git
 git push -u origin main
 ```
 
@@ -77,7 +80,7 @@ git push -u origin main
 5. Clique em "Save"
 
 ### Resultado
-- URL: `https://seu-usuario.github.io/milleny-love-cinema`
+- URL: `https://seu-usuario.github.io/milleny-jogo-amor`
 - Atualiza automaticamente com cada push
 - Totalmente gratuito
 
@@ -150,6 +153,9 @@ Depois de fazer deploy em qualquer plataforma acima:
 - [ ] Verificou os textos
 - [ ] Repositório Git criado
 - [ ] Conta criada na plataforma de deploy
+- [ ] Testou todos os 4 caminhos
+- [ ] Testou o botão de música (play/pause)
+- [ ] Testou o efeito final (chuva de corações)
 
 ---
 
@@ -171,6 +177,10 @@ Depois de fazer deploy em qualquer plataforma acima:
 - Espere 24-48 horas para propagação de DNS
 - Verifique as configurações de DNS no seu registrador
 
+### Animações travando
+- Limpe o cache do navegador
+- Teste em outro navegador
+
 ---
 
 ## 📞 Suporte
@@ -186,8 +196,10 @@ Se tiver dúvidas:
 
 Depois do deploy:
 1. Teste o site em diferentes dispositivos
-2. Compartilhe o link com a Milleny 💖
-3. Aproveite o momento especial!
+2. Teste todos os 4 caminhos
+3. Teste o controle de música
+4. Compartilhe o link com a Milleny 💖
+5. Aproveite o momento especial!
 
 ---
 
